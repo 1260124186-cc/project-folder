@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>体育比赛积分表生成器</title>
+  <script type="module" crossorigin src="/assets/index-glLusbp7.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-NG1xdbfb.css">
+</head>
+<body>
+  <div id="app">
+    <h1>体育比赛积分表生成器</h1>
+    
+    <div class="container">
+      <div class="left-panel">
+        <h2>球队管理</h2>
+        
+        <form>
+          <div class="form-group">
+            <label for="team-name">球队名称</label>
+            <input type="text" id="team-name" placeholder="输入球队名称">
+          </div>
+          
+          <button type="button" id="add-team-btn">添加球队</button>
+          
+          <div id="teams-container"></div>
+          
+          <button type="button" id="calculate-btn">生成积分表</button>
+        </form>
+      </div>
+      
+      <div class="right-panel">
+        <h2>积分表</h2>
+        <div id="scoreboard-container"></div>
+        
+        <h2>积分图表</h2>
+        <div class="chart-container">
+          <canvas id="score-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
