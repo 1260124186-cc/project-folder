@@ -6,38 +6,136 @@
   <title>体育比赛积分表生成器</title>
 </head>
 <body>
+  <link rel="stylesheet" href="/src/styles.css">
   <div id="app">
-    <h1>体育比赛积分表生成器</h1>
-    
-    <div class="container">
-      <div class="left-panel">
-        <h2>球队管理</h2>
-        
-        <form>
-          <div class="form-group">
-            <label for="team-name">球队名称</label>
-            <input type="text" id="team-name" placeholder="输入球队名称">
-          </div>
-          
-          <button type="button" id="add-team-btn">添加球队</button>
-          
-          <div id="teams-container"></div>
-          
-          <button type="button" id="calculate-btn">生成积分表</button>
-        </form>
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">SPM</div>
+        <span class="brand-title">体育积分管理工具</span>
       </div>
-      
-      <div class="right-panel">
-        <h2>积分表</h2>
+      <div class="user-avatar" aria-label="当前用户">
+        <span class="user-initial">U</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>体育比赛积分表生成器</h1>
+      <div class="banner">
+        <img src="https://bpic.588ku.com/video_listen/588ku_pic/24/07/04/66866d7479a37.jpeg" alt="体育比赛主题横幅">
+      </div>
+    </section>
+
+    <div class="container">
+      <aside class="left-panel">
+        <h2>球队列表</h2>
+        <div class="sidebar-header">
+          <p class="helper-text">管理参与本次赛事的所有球队</p>
+          <button type="button" id="open-add-team-modal" class="primary-btn">+ 添加球队</button>
+        </div>
+        <div class="team-search">
+          <input
+            type="text"
+            id="team-search"
+            class="el-input__inner"
+            placeholder="搜索球队名称（支持模糊匹配）"
+          >
+        </div>
+        <div id="teams-container"></div>
+      </aside>
+
+      <main class="right-panel">
+        <div class="panel-header">
+          <div>
+            <h2>积分表</h2>
+            <p class="helper-text">系统会根据胜平负自动计算积分与排名</p>
+          </div>
+          <button type="button" id="calculate-btn">生成积分表</button>
+        </div>
         <div id="scoreboard-container"></div>
-        
+
         <h2>积分图表</h2>
         <div class="chart-container">
+          <div id="chart-placeholder" class="chart-placeholder">
+            暂无图表数据，请先编辑球队数据并点击「生成积分表」
+          </div>
           <canvas id="score-chart"></canvas>
+        </div>
+      </main>
+    </div>
+
+    <div id="add-team-modal" class="modal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="add-team-title">
+        <div class="modal-header">
+          <h2 id="add-team-title" class="modal-title">添加球队</h2>
+          <button type="button" id="close-add-team-modal" class="modal-close-btn" aria-label="关闭添加球队弹窗">×</button>
+        </div>
+        <div class="form-group">
+          <label for="team-name">球队名称</label>
+          <input type="text" id="team-name" class="el-input__inner" placeholder="输入球队名称">
+          <p id="team-name-error" class="form-error"></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-add-team-btn" class="btn-secondary">取消</button>
+          <button type="button" id="add-team-btn">确认添加</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="edit-team-modal" class="modal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-team-title">
+        <div class="modal-header">
+          <h2 id="edit-team-title" class="modal-title">编辑球队</h2>
+          <button type="button" id="close-edit-team-modal" class="modal-close-btn" aria-label="关闭编辑球队弹窗">×</button>
+        </div>
+        <div class="form-group">
+          <label for="edit-team-name">球队名称</label>
+          <input type="text" id="edit-team-name" class="el-input__inner" placeholder="输入新的球队名称">
+          <p id="edit-team-name-error" class="form-error"></p>
+        </div>
+        <div class="stats-grid">
+          <div class="form-group">
+            <label for="edit-wins">胜场数</label>
+            <input type="number" id="edit-wins" class="el-input__inner stat-input" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label for="edit-draws">平场数</label>
+            <input type="number" id="edit-draws" class="el-input__inner stat-input" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label for="edit-losses">负场数</label>
+            <input type="number" id="edit-losses" class="el-input__inner stat-input" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label for="edit-goals-for">进球数</label>
+            <input type="number" id="edit-goals-for" class="el-input__inner stat-input" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label for="edit-goals-against">失球数</label>
+            <input type="number" id="edit-goals-against" class="el-input__inner stat-input" min="0" value="0">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-edit-team-btn" class="btn-secondary">取消</button>
+          <button type="button" id="edit-team-btn">确认编辑</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="delete-team-modal" class="modal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-team-title">
+        <div class="modal-header">
+          <h2 id="delete-team-title" class="modal-title">删除球队</h2>
+          <button type="button" id="close-delete-team-modal" class="modal-close-btn" aria-label="关闭删除球队弹窗">×</button>
+        </div>
+        <p id="delete-team-message" class="helper-text">确认删除该球队吗？此操作不可撤销。</p>
+        <div class="modal-actions">
+          <button type="button" id="cancel-delete-team-btn" class="btn-secondary">取消</button>
+          <button type="button" id="confirm-delete-team-btn">删除</button>
         </div>
       </div>
     </div>
   </div>
-  <script type="module" src="/src/main.js"></script>
+  <div id="message-container"></div>
+  <script type="module" src="/src/script.js"></script>
 </body>
 </html>
